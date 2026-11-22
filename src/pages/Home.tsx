@@ -25,7 +25,7 @@ export function Home() {
     </div></section>
     <section className="wrap section"><div className="section-heading section-row"><div><span className="eyebrow">ECONLEARN</span><h2>Start with the fundamentals</h2><p>Explore three courses in the 100-level catalog.</p></div><Link className="button outline" to="/learn">Browse all courses</Link></div><div className="course-grid">{courses.filter(course => course.level === 100).map(course => <CourseCard key={course.id} course={course} />)}</div></section>
     <section className="wrap split-feature">
-      <article className="promo lab-promo"><FlaskConical size={28} /><h2>See a market in motion</h2><p>Preview how EconLab will let you change demand and supply and observe the effect on equilibrium.</p><Link className="button light" to="/lab">Preview EconLab</Link></article>
+      <article className="promo lab-promo"><FlaskConical size={28} /><h2>See a market in motion</h2><p>Change demand and supply in a maize market and watch the equilibrium price and quantity update.</p><Link className="button light" to="/lab">Open EconLab</Link></article>
       <article className="promo pulse-promo"><LineChart size={28} /><h2>Economics in the real world</h2><p>Explore how indicators such as inflation, output, and employment help explain changes in Nigeria’s economy.</p><Link className="button outline" to="/pulse">Preview EconPulse</Link></article>
     </section>
     <section className="section wrap"><div className="section-heading centered"><span className="eyebrow">HOW ECONHUB WORKS</span><h2>Set up your study path</h2></div><div className="steps">

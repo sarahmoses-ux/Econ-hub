@@ -5,6 +5,8 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { CourseCard } from '../components/UI'
 import { coursesFor, universities } from '../data/curriculum'
 import { modules } from '../data/modules'
+import { equilibriumLesson, lessonPaths, questions, scarcityLesson } from '../features/equilibrium'
+import type { Progress } from '../services/progress'
 import { levels } from '../types'
 import type { Level, Student } from '../types'
 
@@ -36,7 +38,8 @@ function jumpToSection(event: MouseEvent<HTMLAnchorElement>) {
   section?.scrollIntoView({ block: 'start' })
 }
 
-export function Dashboard({ student }: { student: Student }) {
+export function Dashboard({ student, progress }: { student: Student; progress: Progress }) {
+  const nextLesson = lessonPaths.find(path => !progress.completed.includes(path))
   const recommended = coursesFor(student.university).filter(course => course.level === student.level)
   const universityName = universities.find(university => university.id === student.university)?.name
   return <div className="workspace"><div className="wrap workspace-grid">
@@ -51,8 +54,12 @@ export function Dashboard({ student }: { student: Student }) {
     <div className="workspace-content">
       <header className="dashboard-hero"><span className="eyebrow">{student.level} LEVEL · {universityName}</span><h1>Welcome{student.name ? `, ${student.name}` : ' to EconHub'}</h1><p>Pick a course for your level or explore a foundational Economics lesson.</p></header>
       <div className="dashboard-grid">
-        <section className="panel"><span className="tile-icon"><BookOpen size={20} /></span><h2>Continue learning</h2><p>Scarcity and opportunity cost</p><Link className="button primary" to="/learn/introduction/scarcity">Open sample lesson</Link></section>
-        <section id="progress" tabIndex={-1} className="panel"><span className="tile-icon"><GraduationCap size={21} /></span><h2>Learning progress</h2><p>Lesson and quiz tracking is planned for a later release. Start by reviewing the sample lesson and its self-check questions.</p></section>
+        <section className="panel"><span className="tile-icon"><BookOpen size={20} /></span><h2>Continue learning</h2>{nextLesson
+          ? <><p>{nextLesson === scarcityLesson ? 'Scarcity and opportunity cost' : 'Demand, supply, and market equilibrium'}</p><Link className="button primary" to={nextLesson}>Open lesson</Link></>
+          : <><p>Apply what you learned about demand and supply.</p><div className="actions"><Link className="button outline" to={equilibriumLesson}>Review lesson</Link><Link className="button primary" to="/lab">Open EconLab</Link></div></>}</section>
+        <section id="progress" tabIndex={-1} className="panel"><span className="tile-icon"><GraduationCap size={21} /></span><h2>Learning progress</h2><p>{progress.completed.length} of {lessonPaths.length} available lessons completed</p><p>{progress.latestQuiz === null
+          ? 'No quiz attempts yet'
+          : `Latest equilibrium quiz: ${progress.latestQuiz} of ${questions.length} correct`}</p><Link className="button outline" to="/prep">{progress.latestQuiz === null ? 'Start quiz' : 'Retake quiz'}</Link></section>
       </div>
       <section id="my-courses" tabIndex={-1}><div className="section-heading"><h2>Courses for your level</h2><p>Explore the {student.level}-level course outlines.</p></div><div className="course-grid">{recommended.map(course => <CourseCard course={course} key={course.id} />)}</div></section>
       <section><div className="section-heading"><h2>Explore the workspace</h2></div><div className="module-grid">{modules.slice(1).map(module => <Link className="module-card" key={module.path} to={module.path}><span className="tile-icon"><module.icon size={21} /></span><h3>{module.name}</h3><p>{module.description}</p></Link>)}</div></section>

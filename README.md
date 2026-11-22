@@ -1,6 +1,6 @@
 # EconHub
 
-Economics Beyond the Classroom. Phase 1 is a React, TypeScript, Vite, and Tailwind frontend for Nigerian university Economics students.
+Economics Beyond the Classroom. EconHub is a React, TypeScript, Vite, and Tailwind frontend for Nigerian university Economics students.
 
 ```sh
 npm ci
@@ -9,7 +9,7 @@ npm run build
 npm run preview
 ```
 
-The dashboard uses browser-local student preferences. The catalog includes sample 100–400-level course outlines and an original lesson with worked examples and self-check questions. The sample curriculum is illustrative. EconLab, EconPrep, EconPulse, EconConnect, and EconLibrary are previews.
+The catalog includes illustrative 100–400-level course outlines and two original introductory lessons. The market equilibrium lesson links to a maize market experiment in EconLab and a five-question EconPrep quiz. The dashboard stores preferences, lesson completion, and the latest quiz score in the current browser. EconPulse, EconConnect, and EconLibrary are previews.
 
 - `src/pages/` contains the public, learning, and student views.
 - `src/layouts/` and `src/components/` contain the shared navigation and UI.
@@ -17,4 +17,4 @@ The dashboard uses browser-local student preferences. The catalog includes sampl
 - `src/services/student.ts` contains the browser storage adapter for student preferences.
 - `src/styles.css` contains shared tokens, components, and responsive layouts.
 
-Hash-based routes allow direct links on static hosting. Authentication, course enrollment, progress tracking, chart dependencies, and live economic data remain later-phase work.
+Hash-based routes allow direct links on static hosting. Authentication, course enrollment, cross-device progress sync, and live economic data remain later-phase work.

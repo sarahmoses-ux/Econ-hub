@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { CourseCard } from '../components/UI'
 import { courses, coursesFor } from '../data/curriculum'
+import { equilibriumLesson, scarcityLesson } from '../features/equilibrium'
 import { levels } from '../types'
 import type { Student } from '../types'
 
@@ -13,7 +14,7 @@ export function Catalog({ student }: { student: Student }) {
     (level === 'all' || String(course.level) === level) &&
     (course.title + ' ' + course.topics.join(' ')).toLowerCase().includes(query.trim().toLowerCase()))
   return <div className="wrap section">
-    <div className="page-heading"><span className="eyebrow">ECONLEARN</span><h1>Economics course catalog</h1><p>Explore illustrative course outlines by academic level. Start with the sample lesson in Introduction to Economics.</p></div>
+    <div className="page-heading"><span className="eyebrow">ECONLEARN</span><h1>Economics course catalog</h1><p>Explore illustrative course outlines by academic level. Start with the two lessons in Introduction to Economics.</p></div>
     <div className="filters"><label className="search"><Search size={20} /><input aria-label="Search courses or topics" placeholder="Search courses or topics" value={query} onChange={event => setQuery(event.target.value)} /></label>
     <label className="filter-label">Academic level<select value={level} onChange={event => setLevel(event.target.value)}><option value="all">All levels</option>{levels.map(item => <option key={item} value={item}>{item} level</option>)}</select></label></div>
     <p className="result-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'course' : 'courses'}</p>
@@ -28,7 +29,7 @@ export function CourseDetail() {
   return <div className="wrap section">
     <Link className="text-link" to="/learn">Course catalog</Link>
     <div className="page-heading"><span className="eyebrow">{course.level} LEVEL · ECONLEARN</span><h1>{course.title}</h1><p>{course.description}</p></div>
-    <div className="detail-grid"><section className="panel"><h2>Course topics</h2><ul className="topic-list">{course.topics.map((topic, index) => <li key={topic}><BookOpen size={20} /><span>{topic}</span>{course.id === 'introduction' && index === 0 ? <Link className="text-link" to="/learn/introduction/scarcity">Read lesson</Link> : <small>Outline</small>}</li>)}</ul></section>
+    <div className="detail-grid"><section className="panel"><h2>Course topics</h2><ul className="topic-list">{course.topics.map((topic, index) => <li key={topic}><BookOpen size={20} /><span>{topic}</span>{course.id === 'introduction' ? <Link className="text-link" to={index === 0 ? scarcityLesson : equilibriumLesson}>Read lesson</Link> : <small>Outline</small>}</li>)}</ul></section>
     <aside className="panel"><h2>Learning objectives</h2><ul className="plain-list">{course.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></aside></div>
   </div>
 }
