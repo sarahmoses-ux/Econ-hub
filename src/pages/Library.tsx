@@ -1,6 +1,7 @@
 import { FileText, Search } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { MaterialEditor } from '../components/MaterialEditor'
 import { MaterialUpload } from '../components/MaterialUpload'
 import { courses, universities } from '../data/curriculum'
 import { guides } from '../data/guides'
@@ -55,6 +56,11 @@ export function Library() {
     setStatus(`Published ${material.title}.`)
   }
 
+  function onUpdate(updated: LibraryMaterial) {
+    setLibrary(current => ({ ...current, materials: current.materials.map(item => item.id === updated.id ? updated : item) }))
+    setStatus(`Saved changes to ${updated.title}.`)
+  }
+
   const courseName = (id: string) => courses.find(item => item.id === id)?.title ?? id
   function matches(item: Pick<LibraryMaterial, 'level' | 'course' | 'university' | 'title' | 'topic'>) {
     return (!level || item.level === level) && (!course || item.course === course) &&
@@ -90,7 +96,10 @@ export function Library() {
       </article>)}
       {materials.map(item => <article className="panel library-material" key={item.id}>
         <FileText size={23} /><div><h2>{item.title}</h2><p>{item.university === 'all' ? 'All universities' : universities.find(university => university.id === item.university)?.name} · {item.level} level · {courseName(item.course)}{item.topic ? ` · ${item.topic}` : ''}</p>
-          <a className="text-link" href={`/api/library/${item.id}`} aria-label={`Download ${item.title} PDF`}>Download PDF</a>
+          {item.visibility === 'unpublished'
+            ? <p>Unpublished</p>
+            : <a className="text-link" href={`/api/library/${item.id}`} aria-label={`Download ${item.title} PDF`}>Download PDF</a>}
+          {library.canPublish && <MaterialEditor material={item} onSave={onUpdate} />}
         </div>
       </article>)}
     </div>

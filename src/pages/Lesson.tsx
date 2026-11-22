@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { LessonCompletion } from '../components/LessonCompletion'
 import { equilibriumLesson } from '../features/equilibrium'
 
-export function Lesson({ complete, onComplete }: { complete: boolean; onComplete: () => boolean }) {
+export function Lesson({ complete, onComplete }: { complete: boolean; onComplete: () => Promise<boolean> }) {
   return <article className="wrap section lesson">
     <Link className="text-link" to="/learn/introduction">Introduction to Economics</Link>
     <header className="page-heading"><span className="eyebrow">100 LEVEL · SAMPLE LESSON</span><h1>Scarcity and opportunity cost</h1><p>Learn why limited resources force choices and how to identify what a decision costs.</p></header>

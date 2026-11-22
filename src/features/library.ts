@@ -6,6 +6,7 @@ export type LibraryMaterial = {
   course: string
   topic: string
   size: number
+  visibility?: 'published' | 'unpublished'
   publishedAt: string
 }
 

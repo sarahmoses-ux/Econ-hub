@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { LessonCompletion } from '../components/LessonCompletion'
 
-export function EquilibriumLesson({ complete, onComplete }: { complete: boolean; onComplete: () => boolean }) {
+export function EquilibriumLesson({ complete, onComplete }: { complete: boolean; onComplete: () => Promise<boolean> }) {
   return <article className="wrap section lesson">
     <Link className="text-link" to="/learn/introduction">Introduction to Economics</Link>
     <header className="page-heading"><span className="eyebrow">100 LEVEL · ECONLEARN</span><h1>Demand, supply, and market equilibrium</h1><p>Use a Nigerian maize market to explain how buyers and sellers arrive at a price.</p></header>

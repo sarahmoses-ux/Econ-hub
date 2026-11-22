@@ -10,23 +10,27 @@ import type { Progress } from '../services/progress'
 import { levels } from '../types'
 import type { Level, Student } from '../types'
 
-export function Setup({ student, onSave, settings = false }: { student: Student; onSave: (student: Student) => boolean; settings?: boolean }) {
+export function Setup({ student, onSave, synced, settings = false }: { student: Student; onSave: (student: Student) => Promise<boolean>; synced: boolean; settings?: boolean }) {
   const [draft, setDraft] = useState(student)
   const [storageError, setStorageError] = useState(false)
   const navigate = useNavigate()
-  function submit(event: FormEvent<HTMLFormElement>) {
+  const [saving, setSaving] = useState(false)
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (onSave({ ...draft, name: draft.name.trim() })) navigate(settings ? '/profile' : '/dashboard')
-    else setStorageError(true)
+    if (saving) return
+    setSaving(true)
+    setStorageError(false)
+    if (await onSave({ ...draft, name: draft.name.trim() })) navigate(settings ? '/profile' : '/dashboard')
+    else { setStorageError(true); setSaving(false) }
   }
 
-  return <div className="wrap section narrow"><header className="page-heading"><span className="eyebrow">STUDENT WORKSPACE</span><h1>{settings ? 'Learning settings' : 'Make EconHub yours'}</h1><p>Choose your university and level to personalize your dashboard. Your selections are saved in this browser.</p></header>
+  return <div className="wrap section narrow"><header className="page-heading"><span className="eyebrow">STUDENT WORKSPACE</span><h1>{settings ? 'Learning settings' : 'Make EconHub yours'}</h1><p>Choose your university and level to personalize your dashboard. Your selections are saved {synced ? 'to your account' : 'in this browser'}.</p></header>
     <form className="panel setup-form" onSubmit={submit}>
       <label>First name <small>(optional)</small><input value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} maxLength={40} autoComplete="given-name" /></label>
       <label>University<select value={draft.university} onChange={event => setDraft({ ...draft, university: event.target.value })}>{universities.map(university => <option key={university.id} value={university.id}>{university.name}</option>)}</select></label>
       <label>Academic level<select value={draft.level} onChange={event => setDraft({ ...draft, level: Number(event.target.value) as Level })}>{levels.map(level => <option key={level} value={level}>{level} level</option>)}</select></label>
-      {storageError && <p role="alert">This browser could not save your selections. Allow local storage and try again.</p>}
-      <button className="button primary">{settings ? 'Save settings' : 'Save and open dashboard'}</button>
+      {storageError && <p role="alert">Your settings could not be saved. Try again.</p>}
+      <button className="button primary" disabled={saving}>{saving ? 'Saving…' : settings ? 'Save settings' : 'Save and open dashboard'}</button>
     </form>
   </div>
 }
