@@ -1,0 +1,38 @@
+import { BookOpen, Search } from 'lucide-react'
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { CourseCard } from '../components/UI'
+import { courses, coursesFor } from '../data/curriculum'
+import { levels } from '../types'
+import type { Student } from '../types'
+
+export function Catalog({ student }: { student: Student }) {
+  const [level, setLevel] = useState<string>('all')
+  const [query, setQuery] = useState('')
+  const filtered = coursesFor(student.university).filter(course =>
+    (level === 'all' || String(course.level) === level) &&
+    (course.title + ' ' + course.topics.join(' ')).toLowerCase().includes(query.trim().toLowerCase()))
+  return <div className="wrap section">
+    <div className="page-heading"><span className="eyebrow">ECONLEARN</span><h1>Economics course catalog</h1><p>Explore illustrative course outlines by academic level. Start with the sample lesson in Introduction to Economics.</p></div>
+    <div className="filters"><label className="search"><Search size={20} /><input aria-label="Search courses or topics" placeholder="Search courses or topics" value={query} onChange={event => setQuery(event.target.value)} /></label>
+    <label className="filter-label">Academic level<select value={level} onChange={event => setLevel(event.target.value)}><option value="all">All levels</option>{levels.map(item => <option key={item} value={item}>{item} level</option>)}</select></label></div>
+    <p className="result-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'course' : 'courses'}</p>
+    {filtered.length ? <div className="course-grid">{filtered.map(course => <CourseCard course={course} key={course.id} />)}</div> : <div className="panel"><h2>No matching courses</h2><p>Try a different term or choose another academic level.</p><button className="button outline" onClick={() => { setQuery(''); setLevel('all') }}>Clear filters</button></div>}
+  </div>
+}
+
+export function CourseDetail() {
+  const { id } = useParams()
+  const course = courses.find(item => item.id === id)
+  if (!course) return <Missing />
+  return <div className="wrap section">
+    <Link className="text-link" to="/learn">Course catalog</Link>
+    <div className="page-heading"><span className="eyebrow">{course.level} LEVEL · ECONLEARN</span><h1>{course.title}</h1><p>{course.description}</p></div>
+    <div className="detail-grid"><section className="panel"><h2>Course topics</h2><ul className="topic-list">{course.topics.map((topic, index) => <li key={topic}><BookOpen size={20} /><span>{topic}</span>{course.id === 'introduction' && index === 0 ? <Link className="text-link" to="/learn/introduction/scarcity">Read lesson</Link> : <small>Outline</small>}</li>)}</ul></section>
+    <aside className="panel"><h2>Learning objectives</h2><ul className="plain-list">{course.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></aside></div>
+  </div>
+}
+
+export function Missing() {
+  return <div className="wrap section"><h1>Page unavailable</h1><p>Choose a course from the catalog to continue.</p><Link className="button primary" to="/learn">Browse courses</Link></div>
+}
