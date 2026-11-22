@@ -25,6 +25,6 @@ export function EquilibriumLesson({ complete, onComplete }: { complete: boolean;
       <details><summary>If the price alone rises, which curve shifts?</summary><p>With other determinants held fixed, both quantities change along their existing curves.</p></details>
     </section>
     <LessonCompletion complete={complete} onComplete={onComplete} />
-    <div className="actions"><Link className="button outline" to="/lab">Run the market experiment</Link><Link className="button outline" to="/prep">Take the equilibrium quiz</Link></div>
+    <div className="actions"><Link className="button outline" to="/lab">Run the market experiment</Link><Link className="button outline" to="/prep">Take the equilibrium quiz</Link><Link className="button outline" to="/library?q=Market+equilibrium">Open revision materials</Link></div>
   </article>
 }

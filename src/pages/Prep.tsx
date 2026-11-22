@@ -52,7 +52,7 @@ export function Prep({ onResult }: { onResult: (score: number) => boolean }) {
         <ul className="plain-list">{missed.map(item => <li key={item.topic}><strong>{item.topic}.</strong> {item.explanation}</li>)}</ul>
       </> : <p>You answered every question correctly. Try shifting demand and supply together in EconLab and explain what happens to the equilibrium price.</p>}
       {saveFailed && <p role="alert">Your score could not be saved in this browser.</p>}
-      <div className="actions"><button className="button outline" onClick={restart}>Retake quiz</button><Link className="button outline" to={missed.length > 0 ? equilibriumLesson : '/lab'}>{missed.length > 0 ? 'Review the lesson' : 'Open EconLab'}</Link><Link className="button primary" to="/dashboard">View dashboard</Link></div>
+      <div className="actions"><button className="button outline" onClick={restart}>Retake quiz</button><Link className="button outline" to={missed.length > 0 ? equilibriumLesson : '/lab'}>{missed.length > 0 ? 'Review the lesson' : 'Open EconLab'}</Link><Link className="button primary" to="/dashboard">View dashboard</Link><Link className="button outline" to="/library?q=Market+equilibrium">Open revision materials</Link></div>
     </section> : <section className="panel quiz-panel">
       <h2 tabIndex={-1} ref={heading}>Question {index + 1} of {questions.length}</h2>
       <fieldset className="quiz-options">

@@ -183,3 +183,21 @@ select { appearance: none; padding-right: 2.4rem; background: white url("data:im
 .quiz-panel .actions .button, .experiment-followup .actions .button, .dashboard-grid .actions .button { margin-top: 0; }
 .button:disabled { opacity: .55; cursor: default; }
 @media (max-width: 760px) { .experiment-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.library-filters { margin-top: 18px; }
+.library-filters select { max-width: 100%; }
+.library-results { display: grid; gap: 12px; }
+.library-material { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; }
+.library-material > svg { color: var(--green); }
+.library-material h2 { overflow-wrap: anywhere; }
+.library-material summary { font-weight: 650; color: var(--green); cursor: pointer; }
+.library-material details, .library-material a { margin-top: 10px; }
+.library-material a { display: inline-block; }
+.library-upload { margin-block: 16px; }
+.library-upload .setup-form { margin-top: 14px; }
+.library-upload .setup-form[hidden] { display: none; }
+.upload-fields { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.upload-fields select, .library-upload input[type="file"] { min-width: 0; max-width: 100%; }
+.setup-form .permission-check { display: flex; align-items: center; }
+.permission-check input { min-height: auto; accent-color: var(--green); }
+@media (max-width: 600px) { .upload-fields { grid-template-columns: minmax(0, 1fr); } }

@@ -7,6 +7,7 @@ import { Home } from './pages/Home'
 import { Dashboard, Setup } from './pages/Dashboard'
 import { Catalog, CourseDetail, Missing } from './pages/Learn'
 import { EquilibriumLesson } from './pages/EquilibriumLesson'
+import { Library } from './pages/Library'
 import { Lab } from './pages/Lab'
 import { Prep } from './pages/Prep'
 import { equilibriumLesson, scarcityLesson } from './features/equilibrium'
@@ -51,7 +52,8 @@ function App() {
     <Route path={equilibriumLesson} element={<EquilibriumLesson complete={progress.completed.includes(equilibriumLesson)} onComplete={() => completeLesson(equilibriumLesson)} />} />
     <Route path="/lab" element={<Lab />} />
     <Route path="/prep" element={<Prep onResult={score => updateProgress(current => ({ ...current, latestQuiz: score }))} />} />
-    {modules.slice(3).map(module => <Route key={module.path} path={module.path} element={<Preview path={module.path} />} />)}
+    <Route path="/library" element={<Library />} />
+    {modules.filter(module => module.path === "/pulse" || module.path === "/community").map(module => <Route key={module.path} path={module.path} element={<Preview path={module.path} />} />)}
     <Route path="*" element={<Missing />} />
   </Route></Routes></HashRouter>
 }

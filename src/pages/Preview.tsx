@@ -4,7 +4,6 @@ import { modules } from '../data/modules'
 const previewContent: Record<string, { title: string; body: string }> = {
   '/pulse': { title: 'Inflation and the consumer price index', body: 'A consumer price index measures the price of a representative basket of goods and services over time. Inflation measures how quickly that index changes. A lower positive inflation rate means prices are still rising, at a slower rate.' },
   '/community': { title: 'Course discussions and study groups', body: 'The planned community will give students space to ask about coursework and compare explanations. A typical discussion could ask why a harvest changes the supply of maize.' },
-  '/library': { title: 'Readings and course notes', body: 'The planned library will organize original and authorized study materials by course and level. Open the Economics catalog for the available course outlines and sample lesson.' },
 }
 
 export function Preview({ path }: { path: string }) {
