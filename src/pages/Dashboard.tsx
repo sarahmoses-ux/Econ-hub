@@ -10,23 +10,23 @@ import type { Progress } from '../services/progress'
 import { levels } from '../types'
 import type { Level, Student } from '../types'
 
-export function Setup({ student, onSave }: { student: Student; onSave: (student: Student) => boolean }) {
+export function Setup({ student, onSave, settings = false }: { student: Student; onSave: (student: Student) => boolean; settings?: boolean }) {
   const [draft, setDraft] = useState(student)
   const [storageError, setStorageError] = useState(false)
   const navigate = useNavigate()
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (onSave({ ...draft, name: draft.name.trim() })) navigate('/dashboard')
+    if (onSave({ ...draft, name: draft.name.trim() })) navigate(settings ? '/profile' : '/dashboard')
     else setStorageError(true)
   }
 
-  return <div className="wrap section narrow"><header className="page-heading"><span className="eyebrow">STUDENT SETUP</span><h1>Make EconHub yours</h1><p>Choose your university and level to personalize the course suggestions on your dashboard. Your selections are saved in this browser.</p></header>
+  return <div className="wrap section narrow"><header className="page-heading"><span className="eyebrow">STUDENT WORKSPACE</span><h1>{settings ? 'Learning settings' : 'Make EconHub yours'}</h1><p>Choose your university and level to personalize your dashboard. Your selections are saved in this browser.</p></header>
     <form className="panel setup-form" onSubmit={submit}>
       <label>First name <small>(optional)</small><input value={draft.name} onChange={event => setDraft({ ...draft, name: event.target.value })} maxLength={40} autoComplete="given-name" /></label>
       <label>University<select value={draft.university} onChange={event => setDraft({ ...draft, university: event.target.value })}>{universities.map(university => <option key={university.id} value={university.id}>{university.name}</option>)}</select></label>
       <label>Academic level<select value={draft.level} onChange={event => setDraft({ ...draft, level: Number(event.target.value) as Level })}>{levels.map(level => <option key={level} value={level}>{level} level</option>)}</select></label>
       {storageError && <p role="alert">This browser could not save your selections. Allow local storage and try again.</p>}
-      <button className="button primary">Save and open dashboard</button>
+      <button className="button primary">{settings ? 'Save settings' : 'Save and open dashboard'}</button>
     </form>
   </div>
 }
@@ -48,8 +48,8 @@ export function Dashboard({ student, progress }: { student: Student; progress: P
       <a href="#my-courses" onClick={jumpToSection}><BookOpen size={19} />My Courses</a>
       {modules.map(module => <NavLink key={module.path} to={module.path}><module.icon size={19} />{module.name}</NavLink>)}
       <a href="#progress" onClick={jumpToSection}><GraduationCap size={19} />My Progress</a>
-      <Link to="/start"><UserRound size={19} />Profile setup</Link>
-      <Link to="/start"><Settings size={19} />Edit preferences</Link>
+      <Link to="/profile"><UserRound size={19} />Profile</Link>
+      <Link to="/settings"><Settings size={19} />Settings</Link>
     </nav></aside>
     <div className="workspace-content">
       <header className="dashboard-hero"><span className="eyebrow">{student.level} LEVEL · {universityName}</span><h1>Welcome{student.name ? `, ${student.name}` : ' to EconHub'}</h1><p>Pick a course for your level or explore a foundational Economics lesson.</p></header>

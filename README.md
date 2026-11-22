@@ -9,7 +9,7 @@ npm run build
 npm run preview
 ```
 
-The catalog includes illustrative 100–400-level course outlines and two original introductory lessons. The market equilibrium lesson links to a maize market experiment in EconLab and a five-question EconPrep quiz. The dashboard stores preferences, lesson completion, and the latest quiz score in the current browser. EconPulse and EconConnect are previews.
+The catalog includes illustrative 100–400-level course outlines and two original introductory lessons. The market equilibrium lesson links to a maize market experiment in EconLab and a five-question EconPrep quiz. The dashboard stores preferences, lesson completion, and the latest quiz score in the current browser. EconPulse has six interactive fictional data series. EconConnect contains sample discussions and a study-group exercise. The profile shows locally saved progress and settings.
 
 - `src/pages/` contains the public, learning, and student views.
 - `src/layouts/` and `src/components/` contain the shared navigation and UI.

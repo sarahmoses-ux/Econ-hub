@@ -1,7 +1,6 @@
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter, Route, Routes } from 'react-router-dom'
-import { modules } from './data/modules'
 import { Shell } from './layouts/Shell'
 import { Home } from './pages/Home'
 import { Dashboard, Setup } from './pages/Dashboard'
@@ -15,7 +14,9 @@ import type { LessonPath } from './features/equilibrium'
 import { readProgress, saveProgress } from './services/progress'
 import type { Progress } from './services/progress'
 import { Lesson } from './pages/Lesson'
-import { Preview } from './pages/Preview'
+import { Community } from './pages/Community'
+import { Profile } from './pages/Profile'
+import { Pulse } from './pages/Pulse'
 import { readStudent, saveStudent } from './services/student'
 import type { Student } from './types'
 import './styles.css'
@@ -53,7 +54,10 @@ function App() {
     <Route path="/lab" element={<Lab />} />
     <Route path="/prep" element={<Prep onResult={score => updateProgress(current => ({ ...current, latestQuiz: score }))} />} />
     <Route path="/library" element={<Library />} />
-    {modules.filter(module => module.path === "/pulse" || module.path === "/community").map(module => <Route key={module.path} path={module.path} element={<Preview path={module.path} />} />)}
+    <Route path="/pulse" element={<Pulse />} />
+    <Route path="/community" element={<Community />} />
+    <Route path="/profile" element={<Profile student={student} progress={progress} />} />
+    <Route path="/settings" element={<Setup student={student} onSave={updateStudent} settings />} />
     <Route path="*" element={<Missing />} />
   </Route></Routes></HashRouter>
 }

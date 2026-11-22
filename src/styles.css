@@ -201,3 +201,28 @@ select { appearance: none; padding-right: 2.4rem; background: white url("data:im
 .setup-form .permission-check { display: flex; align-items: center; }
 .permission-check input { min-height: auto; accent-color: var(--green); }
 @media (max-width: 600px) { .upload-fields { grid-template-columns: minmax(0, 1fr); } }
+
+.pulse-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; }
+.pulse-select, .community-filter { width: min(100%, 280px); }
+.pulse-figure { margin-top: 20px; }
+.pulse-figure figcaption, .community-meta { color: var(--muted); font-size: .875rem; }
+.pulse-bars { display: grid; gap: 5px; padding: 10px 0 0; }
+.pulse-bar { display: grid; justify-items: center; min-width: 0; gap: 7px; color: var(--deep); font-weight: 650; padding: 4px; border-radius: 8px; }
+.pulse-bar-track { display: flex; align-items: end; height: clamp(105px, 18vw, 210px); width: 100%; border-bottom: 1px solid #a9bfb0; }
+.pulse-bar-track > span { width: min(100%, 48px); margin-inline: auto; border-radius: 5px 5px 0 0; background: #8ab99c; }
+.pulse-bar[aria-pressed="true"] { background: var(--mint); }
+.pulse-bar[aria-pressed="true"] .pulse-bar-track > span { background: var(--green); }
+.pulse-bar:hover { background: var(--mint); }
+.pulse-reading { margin-top: 16px; }
+.pulse-table, .community-threads details { margin-top: 14px; }
+.pulse-table summary, .community-threads summary { cursor: pointer; color: var(--green); font-weight: 650; }
+.pulse-table table { width: 100%; margin-top: 8px; text-align: left; }
+.pulse-table th, .pulse-table td { padding: .4rem; border-bottom: 1px solid var(--line); }
+.community-threads { display: grid; gap: 12px; margin-top: 18px; }
+.community-meta { margin: 0; }
+.profile-details { display: grid; gap: 12px; margin-top: 15px; }
+.profile-details dt { color: var(--muted); font-size: .875rem; }
+.profile-details dd { margin-top: 3px; font-weight: 650; overflow-wrap: anywhere; }
+.profile-lessons a { margin-left: 0; }
+@media (max-width: 760px) { .pulse-grid { grid-template-columns: minmax(0, 1fr); } }
+.profile-heading h1 { overflow-wrap: anywhere; }
