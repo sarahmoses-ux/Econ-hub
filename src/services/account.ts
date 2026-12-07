@@ -5,7 +5,7 @@ import { readProgress, saveProgress } from './progress'
 import type { Progress } from './progress'
 import { readStudent, saveStudent } from './student'
 
-type Snapshot = { student: Student; progress: Progress }
+type Snapshot = { student: Student; progress: Progress; auth?: 'email-otp' }
 type Mode = 'loading' | 'account' | 'local' | 'signed-out' | 'unavailable'
 type Update = { action: 'profile'; student: Student }
   | { action: 'lesson'; path: LessonPath }
@@ -15,8 +15,10 @@ type Update = { action: 'profile'; student: Student }
 export function useAccount() {
   const [snapshot, setSnapshot] = useState(() => ({ student: readStudent(), progress: readProgress() }))
   const [mode, setMode] = useState<Mode>('loading')
+  const [emailAuth, setEmailAuth] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const queue = useRef(Promise.resolve())
+  const accountGeneration = useRef(0)
   const [legacy, setLegacy] = useState(() => {
     try {
       return localStorage.getItem('econhub-student') !== null || localStorage.getItem('econhub-progress') !== null
@@ -30,15 +32,20 @@ export function useAccount() {
     async function load() {
       try {
         const response = await fetch('/api/account', { signal: controller.signal })
+        if (controller.signal.aborted) return
         const isJson = response.headers.get('Content-Type')?.includes('application/json')
         if (!isJson && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
           setMode('local')
         } else if (response.status === 401) {
+          const data = isJson ? await response.json() : null
+          if (controller.signal.aborted) return
+          setEmailAuth(data?.auth === 'email-otp')
           setMode('signed-out')
         } else if (isJson && response.ok) {
           const data: Snapshot = await response.json()
           if (controller.signal.aborted) return
           setSnapshot(data)
+          setEmailAuth(data.auth === 'email-otp')
           setMode('account')
         } else {
           setMode('unavailable')
@@ -68,7 +75,9 @@ export function useAccount() {
     }
     if (mode !== 'account') return Promise.resolve(false)
 
+    const generation = accountGeneration.current
     const result = queue.current.then(async () => {
+      if (generation !== accountGeneration.current) return false
       try {
         const response = await fetch('/api/account', {
           method: 'PUT',
@@ -76,7 +85,9 @@ export function useAccount() {
           body: JSON.stringify(change),
         })
         if (!response.ok) return false
-        setSnapshot(await response.json())
+        const data: Snapshot = await response.json()
+        if (generation !== accountGeneration.current) return false
+        setSnapshot(data)
         if (change.action === 'import') setLegacy(false)
         return true
       } catch {
@@ -88,12 +99,13 @@ export function useAccount() {
   }
 
   function retry() {
+    accountGeneration.current += 1
     setMode('loading')
     setAttempt(value => value + 1)
   }
 
   return {
-    ...snapshot, mode, retry, update,
+    ...snapshot, mode, retry, update, emailAuth,
     importLocal: mode === 'account' && legacy
       ? () => update({ action: 'import', student: readStudent(), progress: readProgress() })
       : undefined,

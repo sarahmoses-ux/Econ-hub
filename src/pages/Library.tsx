@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { MaterialEditor } from '../components/MaterialEditor'
 import { MaterialUpload } from '../components/MaterialUpload'
-import { courses, universities } from '../data/curriculum'
+import { courseLabel, courses, universities } from '../data/curriculum'
 import { guides } from '../data/guides'
 import type { LibraryMaterial, LibraryResponse } from '../features/library'
 import { levels } from '../types'
@@ -61,7 +61,10 @@ export function Library() {
     setStatus(`Saved changes to ${updated.title}.`)
   }
 
-  const courseName = (id: string) => courses.find(item => item.id === id)?.title ?? id
+  const courseName = (id: string) => {
+    const item = courses.find(course => course.id === id)
+    return item ? courseLabel(item) : id
+  }
   function matches(item: Pick<LibraryMaterial, 'level' | 'course' | 'university' | 'title' | 'topic'>) {
     return (!level || item.level === level) && (!course || item.course === course) &&
       (!university || item.university === 'all' || item.university === university) &&
@@ -80,7 +83,7 @@ export function Library() {
       <label className="search"><Search size={20} /><input aria-label="Search materials" placeholder="Search titles or topics" value={query} onChange={event => filter('q', event.target.value)} /></label>
       <label className="filter-label">University<select value={university} onChange={event => filter('university', event.target.value)}><option value="">All universities</option>{universities.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       <label className="filter-label">Level<select value={level} onChange={event => filter('level', event.target.value)}><option value="">All levels</option>{levels.map(item => <option key={item} value={item}>{item} level</option>)}</select></label>
-      <label className="filter-label">Course<select value={course} onChange={event => filter('course', event.target.value)}><option value="">All courses</option>{courses.filter(item => !level || String(item.level) === level).map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
+      <label className="filter-label">Course<select value={course} onChange={event => filter('course', event.target.value)}><option value="">All courses</option>{courses.filter(item => !level || String(item.level) === level).map(item => <option key={item.id} value={item.id}>{courseLabel(item)}</option>)}</select></label>
     </div>
     {loading && <p role="status">Loading shared materials…</p>}
     {loadError && <p role="status">{loadError}</p>}

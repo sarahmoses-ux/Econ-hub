@@ -3,6 +3,7 @@ export type Level = typeof levels[number]
 export type Course = {
   id: string
   title: string
+  code?: string
   level: Level
   description: string
   theme: 'green' | 'gold' | 'blue'

@@ -32,8 +32,8 @@ export function Profile({ student, progress, synced, importLocal }: { student: S
         <p>Introduction to Economics · {progress.completed.length} of {lessons.length} lessons completed</p>
         <ul className="topic-list profile-lessons">{lessons.map(lesson => <li key={lesson.path}><Link className="text-link" to={lesson.path}>{lesson.title}</Link><small>{progress.completed.includes(lesson.path) ? 'Completed' : 'To do'}</small></li>)}</ul>
         <h2>Latest quiz</h2>
-        <p>{progress.latestQuiz === null ? 'No quiz attempts yet.' : `Market equilibrium · ${progress.latestQuiz} of ${questions.length} correct`}</p>
-        <Link className="button outline" to="/prep">{progress.latestQuiz === null ? 'Take quiz' : 'Retake quiz'}</Link>
+        <p>{progress.latestQuiz === null ? 'No quiz attempts yet.' : `${progress.latestQuiz} of ${questions.length} correct`}</p>
+        <Link className="button outline" to="/prep">Choose a quiz topic</Link>
       </section>
     </div>
     {importLocal && <div className="actions"><button className="button outline" disabled={importing} onClick={importBrowserData}>{importing ? 'Importing…' : 'Import my previous browser data'}</button></div>}

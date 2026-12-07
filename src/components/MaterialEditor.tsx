@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { coursesFor, universities } from '../data/curriculum'
+import { courseLabel, coursesFor, universities } from '../data/curriculum'
 import type { LibraryMaterial } from '../features/library'
 import { levels } from '../types'
 
@@ -50,7 +50,7 @@ export function MaterialEditor({ material, onSave }: {
           {levels.map(item => <option key={item} value={item}>{item} level</option>)}
         </select></label>
         <label>Course<select name="course" value={course} onChange={event => setCourse(event.target.value)} required>
-          <option value="">Choose a course</option>{available.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+          <option value="">Choose a course</option>{available.map(item => <option key={item.id} value={item.id}>{courseLabel(item)}</option>)}
         </select></label>
         <label>Topic<select key={course} name="topic" defaultValue={course === material.course ? material.topic : ''} disabled={!selected}>
           <option value="">Entire course</option>{selected?.topics.map(topic => <option key={topic}>{topic}</option>)}

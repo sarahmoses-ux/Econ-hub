@@ -22,7 +22,8 @@ async function readSmallJson(request) {
   }
 }
 
-export function createWorker(assets, courses, universities, curriculum, lessonPaths, maxScore) {
+export function createWorker(assets, courses, universities, curriculum, lessonPaths, maxScore, indicators) {
+  const pulse = createPulseFeed(indicators)
   const account = accountHandler(universities, lessonPaths, maxScore)
 
   function materialFields(input) {
@@ -150,6 +151,7 @@ export function createWorker(assets, courses, universities, curriculum, lessonPa
       const url = new URL(request.url)
       if (url.pathname.startsWith('/api/')) {
         try {
+          if (url.pathname === '/api/pulse' && request.method === 'GET') return json(await pulse())
           return await (url.pathname === '/api/account' ? account(request, env, url) : library(request, env, url))
         } catch {
           return json({ error: 'The request failed. Try again.' }, 503)

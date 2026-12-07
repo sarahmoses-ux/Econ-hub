@@ -4,6 +4,8 @@ import { courses, universities, curriculumByUniversity } from '../src/data/curri
 
 import { lessonPaths, questions } from '../src/features/equilibrium.ts'
 
+import { indicators } from '../src/data/indicators.ts'
+
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -24,5 +26,6 @@ for (const file of await readdir('dist', { recursive: true, withFileTypes: true 
 await mkdir('dist/server', { recursive: true })
 const worker = await readFile('worker/library.mjs', 'utf8')
 const account = await readFile('worker/account.mjs', 'utf8')
-const args = [assets, courses, universities, curriculumByUniversity, lessonPaths, questions.length].map(value => JSON.stringify(value))
-await writeFile('dist/server/index.js', worker + '\n' + account + '\nexport default createWorker(' + args.join(',') + ')\n')
+const pulse = await readFile('worker/pulse.mjs', 'utf8')
+const args = [assets, courses, universities, curriculumByUniversity, lessonPaths, questions.length, indicators].map(value => JSON.stringify(value))
+await writeFile('dist/server/index.js', worker + '\n' + account + '\n' + pulse + '\nexport default createWorker(' + args.join(',') + ')\n')

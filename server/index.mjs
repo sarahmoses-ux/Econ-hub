@@ -1,0 +1,32 @@
+import mongoose from 'mongoose'
+import nodemailer from 'nodemailer'
+import { createApp } from './app.mjs'
+import { Challenge, Session, Student } from './models.mjs'
+
+const required = ['MONGODB_URI', 'OTP_SECRET', 'APP_ORIGIN', 'SMTP_HOST', 'SMTP_USER', 'SMTP_PASS', 'SMTP_FROM']
+const missing = required.filter(key => !process.env[key])
+if (missing.length) throw new Error('Missing server configuration: ' + missing.join(', '))
+const origin = new URL(process.env.APP_ORIGIN).origin
+if (process.env.OTP_SECRET.length < 32) throw new Error('OTP_SECRET must contain at least 32 random characters.')
+const port = Number(process.env.PORT ?? 3001)
+const smtpPort = Number(process.env.SMTP_PORT ?? 587)
+const transport = nodemailer.createTransport({
+  host: process.env.SMTP_HOST, port: smtpPort, secure: smtpPort === 465,
+  requireTLS: smtpPort !== 465,
+  auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+})
+await mongoose.connect(process.env.MONGODB_URI)
+await Promise.all([Student.init(), Challenge.init(), Session.init()])
+
+const app = createApp({
+  origin,
+  otpSecret: process.env.OTP_SECRET,
+  trustProxy: process.env.TRUST_PROXY_HOPS ? Number(process.env.TRUST_PROXY_HOPS) : undefined,
+  async sendOtp(email, code) {
+    await transport.sendMail({
+      from: process.env.SMTP_FROM, to: email, subject: 'Your EconHub verification code',
+      text: `Your EconHub verification code is ${code}. It expires in 10 minutes. If you did not request this code, you can ignore this email.`,
+    })
+  },
+})
+app.listen(port, process.env.API_HOST ?? '127.0.0.1', () => console.log(`EconHub server listening on port ${port}`))

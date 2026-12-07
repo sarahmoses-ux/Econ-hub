@@ -227,3 +227,18 @@ select { appearance: none; padding-right: 2.4rem; background: white url("data:im
 @media (max-width: 760px) { .pulse-grid { grid-template-columns: minmax(0, 1fr); } }
 .profile-heading h1 { overflow-wrap: anywhere; }
 .material-editor .setup-form { margin-top: 12px; }
+.prep-topic-list .text-link { margin-left: 0; }
+.pulse-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.pulse-tile { text-align: left; color: var(--deep); }
+.pulse-tile strong, .pulse-tile small { display: block; margin-top: 5px; }
+.pulse-tile strong { font-size: clamp(1.2rem, 2.6vw, 1.75rem); line-height: 1.25; }
+.pulse-tile small { color: var(--muted); }
+.pulse-tile[aria-pressed="true"] { background: var(--mint); border-color: #7caa8c; }
+.pulse-chart-scroll { overflow-x: auto; padding: 4px 4px 8px; }
+.pulse-bar { font-size: .8rem; }
+.pulse-live-track { position: relative; display: block; border: 0; }
+.pulse-live-track .pulse-zero, .pulse-live-track .pulse-live-bar { position: absolute; }
+.pulse-live-track .pulse-zero { left: 0; width: 100%; height: 1px; background: #a9bfb0; border-radius: 0; }
+.pulse-live-track .pulse-live-bar { left: 16%; width: 68%; }
+.pulse-bar[aria-pressed="true"] .pulse-live-track .pulse-zero { background: #a9bfb0; }
+@media (max-width: 760px) { .pulse-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

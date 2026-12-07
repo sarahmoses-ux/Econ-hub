@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
-import { coursesFor, universities } from '../data/curriculum'
+import { courseLabel, coursesFor, universities } from '../data/curriculum'
 import { publishMaterial } from '../features/library'
 import type { LibraryMaterial } from '../features/library'
 import { levels } from '../types'
@@ -65,7 +65,7 @@ export function MaterialUpload({ onPublish }: { onPublish: (material: LibraryMat
           {levels.map(item => <option key={item} value={item}>{item} level</option>)}
         </select></label>
         <label>Course<select name="course" value={course} onChange={event => setCourse(event.target.value)} required>
-          <option value="">Choose a course</option>{availableCourses.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+          <option value="">Choose a course</option>{availableCourses.map(item => <option key={item.id} value={item.id}>{courseLabel(item)}</option>)}
         </select></label>
         <label>Topic (optional)<select key={course} name="topic" disabled={!selected}>
           <option value="">Entire course</option>{selected?.topics.map(topic => <option key={topic}>{topic}</option>)}
@@ -77,7 +77,7 @@ export function MaterialUpload({ onPublish }: { onPublish: (material: LibraryMat
     </form>
     {draft && <div>
       <p><strong>{String(draft.get('title'))}</strong></p>
-      <p>{university === 'all' ? 'All universities' : universities.find(item => item.id === university)?.name} · {level} level · {selected?.title}{draft.get('topic') ? ` · ${draft.get('topic')}` : ''}</p>
+      <p>{university === 'all' ? 'All universities' : universities.find(item => item.id === university)?.name} · {level} level · {selected && courseLabel(selected)}{draft.get('topic') ? ` · ${draft.get('topic')}` : ''}</p>
       <div className="actions">
         {fileUrl && <a className="button outline" href={fileUrl} target="_blank" rel="noreferrer">Preview PDF in new tab</a>}
         <button className="button outline" disabled={publishing} onClick={() => { setDraft(null); setError('') }}>Edit details</button>

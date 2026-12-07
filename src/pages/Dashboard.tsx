@@ -63,7 +63,7 @@ export function Dashboard({ student, progress }: { student: Student; progress: P
           : <><p>Apply what you learned about demand and supply.</p><div className="actions"><Link className="button outline" to={equilibriumLesson}>Review lesson</Link><Link className="button primary" to="/lab">Open EconLab</Link></div></>}</section>
         <section id="progress" tabIndex={-1} className="panel"><span className="tile-icon"><GraduationCap size={21} /></span><h2>Learning progress</h2><p>{progress.completed.length} of {lessonPaths.length} available lessons completed</p><p>{progress.latestQuiz === null
           ? 'No quiz attempts yet'
-          : `Latest equilibrium quiz: ${progress.latestQuiz} of ${questions.length} correct`}</p><Link className="button outline" to="/prep">{progress.latestQuiz === null ? 'Start quiz' : 'Retake quiz'}</Link></section>
+          : `Latest topic quiz: ${progress.latestQuiz} of ${questions.length} correct`}</p><Link className="button outline" to="/prep">Choose a quiz topic</Link></section>
       </div>
       <section id="my-courses" tabIndex={-1}><div className="section-heading"><h2>Courses for your level</h2><p>Explore the {student.level}-level course outlines.</p></div><div className="course-grid">{recommended.map(course => <CourseCard course={course} key={course.id} />)}</div></section>
       <section><div className="section-heading"><h2>Explore the workspace</h2></div><div className="module-grid">{modules.slice(1).map(module => <Link className="module-card" key={module.path} to={module.path}><span className="tile-icon"><module.icon size={21} /></span><h3>{module.name}</h3><p>{module.description}</p></Link>)}</div></section>
