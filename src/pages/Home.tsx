@@ -9,13 +9,15 @@ export function Home() {
     <section className="hero wrap">
       <div className="hero-copy">
         <span className="eyebrow hero-label"><GraduationCap size={17} /> Built for Nigerian university students</span>
-        <h1>Economics Beyond <em>the Classroom.</em></h1>
+        <h1>Economics Beyond <em><span>the Classroom.</span></em></h1>
         <p>Understand the ideas that shape our world. Study university-level Economics, connect theory to everyday decisions, and build confidence one topic at a time.</p>
         <div className="actions"><Link className="button primary" to="/start">Get Started</Link><Link className="button outline" to="/learn">Explore Courses</Link></div>
         <div className="hero-note"><CheckCircle2 size={17} /> Designed for 100–400 level students</div>
       </div>
       <div className="hero-visual">
-        <img src="/students.jpg" width="1200" height="900" alt="Two university students studying together in a library" fetchPriority="high" />
+        <div className="hero-photo">
+          <img src="/students.jpg" width="1200" height="900" alt="Two university students studying together in a library" fetchPriority="high" />
+        </div>
         <Link to="/dashboard" className="preview-card"><span className="preview-icon"><LayoutDashboard size={22} /></span><span><strong>Your learning dashboard</strong><small>Continue learning · Scarcity and choice</small></span></Link>
       </div>
     </section>
