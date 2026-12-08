@@ -29,14 +29,13 @@ export function useAccount() {
 
   useEffect(() => {
     const controller = new AbortController()
+    const isLocalPreview = import.meta.env.DEV || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
     async function load() {
       try {
         const response = await fetch('/api/account', { signal: controller.signal })
         if (controller.signal.aborted) return
         const isJson = response.headers.get('Content-Type')?.includes('application/json')
-        if (!isJson && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
-          setMode('local')
-        } else if (response.status === 401) {
+        if (response.status === 401) {
           const data = isJson ? await response.json() : null
           if (controller.signal.aborted) return
           setEmailAuth(data?.auth === 'email-otp')
@@ -47,11 +46,13 @@ export function useAccount() {
           setSnapshot(data)
           setEmailAuth(data.auth === 'email-otp')
           setMode('account')
+        } else if (!isJson && isLocalPreview) {
+          setMode('local')
         } else {
           setMode('unavailable')
         }
       } catch {
-        if (!controller.signal.aborted) setMode('unavailable')
+        if (!controller.signal.aborted) setMode(isLocalPreview ? 'local' : 'unavailable')
       }
     }
     void load()
