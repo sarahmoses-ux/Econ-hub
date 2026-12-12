@@ -5,8 +5,12 @@ import { Link, Navigate, useNavigate } from 'react-router-dom'
 type Props = { signup?: boolean; signedIn: boolean; onVerified: () => void }
 
 async function post(path: string, body: object) {
+  const signal = AbortSignal.timeout(35_000)
   const response = await fetch(path, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal,
+  }).catch(error => {
+    if (signal.aborted) throw new Error('The server is taking too long. Try again shortly.')
+    throw error
   })
   if (!response.headers.get('Content-Type')?.includes('application/json')) {
     throw new Error('The student sign-in server is unavailable.')

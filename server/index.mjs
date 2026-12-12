@@ -11,9 +11,11 @@ if (process.env.OTP_SECRET.length < 32) throw new Error('OTP_SECRET must contain
 const port = Number(process.env.PORT ?? 3001)
 const host = process.env.RENDER === 'true' ? '0.0.0.0' : (process.env.API_HOST ?? '127.0.0.1')
 const smtpPort = Number(process.env.SMTP_PORT ?? 587)
+const secureSmtp = [465, 2465].includes(smtpPort)
 const transport = nodemailer.createTransport({
-  host: process.env.SMTP_HOST, port: smtpPort, secure: smtpPort === 465,
-  requireTLS: smtpPort !== 465,
+  host: process.env.SMTP_HOST, port: smtpPort, secure: secureSmtp,
+  requireTLS: !secureSmtp,
+  dnsTimeout: 5_000, connectionTimeout: 8_000, greetingTimeout: 8_000, socketTimeout: 10_000,
   auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
 })
 await mongoose.connect(process.env.MONGODB_URI)

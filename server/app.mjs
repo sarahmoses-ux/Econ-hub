@@ -70,7 +70,8 @@ export function createApp({ origin, otpSecret, sendOtp, trustProxy }) {
     }
     try {
       await sendOtp(email, code)
-    } catch {
+    } catch (error) {
+      console.error('EconHub verification email failed', error.code ?? error.name, error.responseCode ?? '')
       await Challenge.deleteOne({ _id: email, challengeId })
       return res.status(503).json({ error: 'The email could not be sent. Try again shortly.' })
     }
