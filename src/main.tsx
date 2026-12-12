@@ -20,21 +20,32 @@ import './styles.css'
 
 function App() {
   const { student, progress, mode, update, retry, importLocal, emailAuth } = useAccount()
-  const accountNotice = mode !== 'account' && mode !== 'local' && <section className="wrap section narrow">
-      <h1>EconHub</h1>
+  const needsAccount = mode !== 'account' && mode !== 'local'
+  const accountStatus = <>
       {mode === 'loading' && <p role="status">Loading your student workspace…</p>}
       {mode === 'signed-out' && <div className="actions">{emailAuth
         ? <><Link className="button primary" to="/login">Log in</Link><Link className="button outline" to="/signup">Sign up</Link></>
         : <a className="button primary" href="/signin-with-chatgpt?returnTo=%2F" target="_top">Sign in with ChatGPT</a>}</div>}
       {mode === 'unavailable' && <><p role="alert">Your student workspace could not be loaded.</p><div className="actions"><button className="button outline" onClick={retry}>Try again</button></div></>}
-    </section>
+    </>
+  const accountNotice = needsAccount && <section className="wrap section narrow">
+    <h1>EconHub</h1>
+    {accountStatus}
+  </section>
   const synced = mode === 'account'
 
   return <HashRouter><Routes><Route element={<Shell studentAuth={emailAuth} signedIn={synced} onSignOut={retry} />}>
     <Route path="/login" element={<StudentAuth key="login" signedIn={mode === 'account'} onVerified={retry} />} />
     <Route path="/signup" element={<StudentAuth key="signup" signup signedIn={mode === 'account'} onVerified={retry} />} />
     <Route index element={<Home />} />
-    <Route path="/start" element={accountNotice || <Setup student={student} onSave={student => update({ action: 'profile', student })} synced={synced} />} />
+    <Route path="/start" element={needsAccount ? <section className="wrap section narrow">
+      <header className="page-heading">
+        <h1>Get started with EconHub</h1>
+        <p>Explore Economics courses for your university level and save your progress in your student workspace.</p>
+      </header>
+      <div className="panel">{accountStatus}</div>
+      <p><Link className="text-link" to="/learn">Explore courses</Link></p>
+    </section> : <Setup student={student} onSave={student => update({ action: 'profile', student })} synced={synced} />} />
     <Route path="/dashboard" element={accountNotice || <Dashboard student={student} progress={progress} />} />
     <Route path="/learn" element={<Catalog student={accountNotice ? { name: '', university: 'mcpherson', level: 100 } : student} />} />
     <Route path="/learn/:id" element={<CourseDetail />} />

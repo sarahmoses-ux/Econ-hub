@@ -5,6 +5,8 @@ import { readProgress, saveProgress } from './progress'
 import type { Progress } from './progress'
 import { readStudent, saveStudent } from './student'
 
+declare const __ECONHUB_API_CONFIGURED__: boolean
+
 type Snapshot = { student: Student; progress: Progress; auth?: 'email-otp' }
 type Mode = 'loading' | 'account' | 'local' | 'signed-out' | 'unavailable'
 type Update = { action: 'profile'; student: Student }
@@ -29,7 +31,8 @@ export function useAccount() {
 
   useEffect(() => {
     const controller = new AbortController()
-    const isLocalPreview = import.meta.env.DEV || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+    const isLocalPreview = !__ECONHUB_API_CONFIGURED__ &&
+      (import.meta.env.DEV || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))
     async function load() {
       try {
         const response = await fetch('/api/account', { signal: controller.signal })

@@ -9,6 +9,7 @@ if (missing.length) throw new Error('Missing server configuration: ' + missing.j
 const origin = new URL(process.env.APP_ORIGIN).origin
 if (process.env.OTP_SECRET.length < 32) throw new Error('OTP_SECRET must contain at least 32 random characters.')
 const port = Number(process.env.PORT ?? 3001)
+const host = process.env.RENDER === 'true' ? '0.0.0.0' : (process.env.API_HOST ?? '127.0.0.1')
 const smtpPort = Number(process.env.SMTP_PORT ?? 587)
 const transport = nodemailer.createTransport({
   host: process.env.SMTP_HOST, port: smtpPort, secure: smtpPort === 465,
@@ -29,4 +30,7 @@ const app = createApp({
     })
   },
 })
-app.listen(port, process.env.API_HOST ?? '127.0.0.1', () => console.log(`EconHub server listening on port ${port}`))
+const server = app.listen(port, host, () => {
+  const address = server.address()
+  console.log(`EconHub server listening on ${address.address}:${address.port}`)
+})

@@ -17,9 +17,19 @@ const pulsePreview = {
 }
 
 export default defineConfig(({ mode }) => {
-  const { ECONHUB_API_URL } = loadEnv(mode, '.', 'ECONHUB_')
+  const { APP_ORIGIN, ECONHUB_API_URL } = loadEnv(mode, '.', ['APP_ORIGIN', 'ECONHUB_'])
+  const localOrigin = ECONHUB_API_URL && APP_ORIGIN ? new URL(APP_ORIGIN) : null
+  const localHttp = localOrigin?.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(localOrigin.hostname)
   return {
+    define: { __ECONHUB_API_CONFIGURED__: JSON.stringify(Boolean(ECONHUB_API_URL)) },
     plugins: [react(), tailwindcss(), pulsePreview],
-    server: ECONHUB_API_URL ? { proxy: { '/api': ECONHUB_API_URL } } : undefined,
+    server: ECONHUB_API_URL ? {
+      proxy: { '/api': ECONHUB_API_URL },
+      ...(localHttp && {
+        host: localOrigin.hostname,
+        port: Number(localOrigin.port || 80),
+        strictPort: true,
+      }),
+    } : undefined,
   }
 })
