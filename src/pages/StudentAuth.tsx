@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 
@@ -23,7 +23,11 @@ export function StudentAuth({ signup = false, signedIn, onVerified }: Props) {
   const [pending, setPending] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
+  const codeInput = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
+  useEffect(() => {
+    if (challenge) codeInput.current?.focus()
+  }, [challenge])
   if (signedIn) return <Navigate replace to="/dashboard" />
 
   async function send() {
@@ -34,7 +38,7 @@ export function StudentAuth({ signup = false, signedIn, onVerified }: Props) {
       const data = await post('/api/auth/request-code', { email })
       setChallenge(data.challengeId)
       setCode('')
-      setMessage('Check your inbox for a six-digit verification code. It expires in 10 minutes.')
+      setMessage('The code expires in 10 minutes. Check your spam folder if the email hasn’t arrived.')
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'The code could not be sent.')
     } finally {
@@ -62,12 +66,15 @@ export function StudentAuth({ signup = false, signedIn, onVerified }: Props) {
   return <div className="wrap section narrow">
     <header className="page-heading"><span className="eyebrow">STUDENT ACCOUNT</span>
       <h1>{challenge ? 'Verify your email' : signup ? 'Create your EconHub account' : 'Log in to EconHub'}</h1>
-      <p>{challenge ? `Enter the code sent to ${email.trim()}.` : 'Use your email to receive a one-time sign-in code.'}</p>
+      <p>{challenge ? `Enter the six-digit code sent to ${email.trim()}.` : signup
+        ? 'Verify your email to create your account. Then choose your university and academic level.'
+        : 'Use your email to receive a one-time sign-in code.'}</p>
     </header>
     <form className="panel setup-form" onSubmit={submit}>
       {challenge
-        ? <label>Verification code<input value={code} onChange={event => setCode(event.target.value)} inputMode="numeric"
-          autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required disabled={pending} /></label>
+        ? <label>Verification code<input ref={codeInput} value={code}
+          onChange={event => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric"
+          autoComplete="one-time-code" pattern="[0-9]{6}" required disabled={pending} /></label>
         : <label>Email address<input value={email} onChange={event => setEmail(event.target.value)} type="email"
           autoComplete="email" maxLength={254} required disabled={pending} /></label>}
       {message && <p role="status">{message}</p>}
